@@ -1,0 +1,21 @@
+# 全局公共配置（四类角色共用，改这里即可，不要各自写一套）
+project:
+  name: "小组测验项目"
+  task: "在此填写任务类型：目标检测 / 图像分类 / OCR"
+
+data:
+  image_format: "RGB"
+  input_size: [640, 640]      # [H, W]，按实际填写
+  mean: [0.0, 0.0, 0.0]
+  std: [1.0, 1.0, 1.0]
+  split: { train: 0.7, val: 0.2, test: 0.1 }
+
+# 类别名与索引顺序（标签、推理、界面展示都以此为准）
+classes:
+  - "class_a"
+  - "class_b"
+  - "class_c"
+
+inference:
+  conf_threshold: 0.25
+  nms_threshold: 0.45

@@ -1,0 +1,21 @@
+# 统一依赖版本（四人环境保持一致，安装：pip install -r requirements.txt）
+# 下列为占位项，按实际框架与版本补全
+numpy
+pandas
+opencv-python
+Pillow
+PyYAML
+tqdm
+
+# 深度学习框架（二选一，按实际训练框架保留）
+# torch
+# torchvision
+# tensorflow
+# onnxruntime
+
+# GUI（角色 C）
+# PyQt5
+
+# 评估（角色 D）
+# scikit-learn
+# pycocotools
