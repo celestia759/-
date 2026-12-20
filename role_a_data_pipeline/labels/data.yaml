@@ -1,0 +1,10 @@
+# 安全帽检测 YOLO 数据集配置
+# 类别顺序固定：0=helmet（戴安全帽），1=no-helmet（未戴/普通帽）
+# 注意：数据集图片与标签不进 Git，解压到本机数据集目录后，把下面 path 改成本机路径。
+path: ../../datasets/helmet        # TODO(对接角色A): 本机数据集根目录（images/labels 的上一级）
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: helmet
+  1: no-helmet

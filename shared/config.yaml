@@ -8,16 +8,16 @@ data:
   input_size: [640, 640]      # [H, W]，YOLOv8 常用 640
   mean: [0.0, 0.0, 0.0]
   std: [1.0, 1.0, 1.0]
-  split: { train: 0.7, val: 0.2, test: 0.1 }
-  # TODO(对接角色A): 角色A 整理好的数据集 data.yaml 路径（含 train/val/test 路径与类别）
-  data_yaml: "datasets/helmet/data.yaml"
+  split: { train: 0.8, val: 0.1, test: 0.1 }
+  # TODO(对接角色A): 数据集 data.yaml（含 train/val/test 路径与类别）；数据集本体不进 Git
+  data_yaml: "role_a_data_pipeline/labels/data.yaml"
 
 # 类别名与索引顺序（标签、推理、界面展示都以此为准，顺序必须和标签文件一致）
-# 0 = 戴头盔(helmet)，1 = 未戴头盔(no_helmet)
+# 0 = 戴头盔(helmet)，1 = 未戴头盔(no-helmet)
 # TODO(对接角色A): 若数据集类别或顺序不同，在此同步修改
 classes:
   - "helmet"        # 戴头盔
-  - "no_helmet"     # 未戴头盔
+  - "no-helmet"     # 未戴头盔
 
 inference:
   conf_threshold: 0.25       # 置信度阈值，评估/推理保持一致

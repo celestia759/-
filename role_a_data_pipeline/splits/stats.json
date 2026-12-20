@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-19 14:32:26",
+  "source_images": 7542,
+  "no_json": 6845,
+  "included": 665,
+  "excluded": 32,
+  "boxes": 2119,
+  "helmet": 1920,
+  "no_helmet": 199,
+  "empty_background_kept": 0,
+  "empty_excluded_pending": 32,
+  "short_side_lt200": 21,
+  "warnings": {
+    "框面积>55%（近景大头或框到身体）": 5,
+    "短边<14px小目标": 82,
+    "高宽比异常": 8
+  },
+  "splits": {
+    "train": {
+      "images": 535,
+      "boxes": 1704,
+      "helmet": 1543,
+      "no-helmet": 161,
+      "numeric": 535
+    },
+    "val": {
+      "images": 65,
+      "boxes": 212,
+      "helmet": 194,
+      "no-helmet": 18,
+      "numeric": 65
+    },
+    "test": {
+      "images": 65,
+      "boxes": 203,
+      "helmet": 183,
+      "no-helmet": 20,
+      "numeric": 65
+    }
+  },
+  "size_mb": 92.2,
+  "ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "seed": 42
+}

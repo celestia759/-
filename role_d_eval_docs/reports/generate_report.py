@@ -38,7 +38,7 @@ def main():
 
 ## 一、项目概述
 - 项目名称：安全帽检测（目标检测）
-- 检测类别：{', '.join(metrics.get('classes', ['helmet', 'no_helmet']))}
+- 检测类别：{', '.join(metrics.get('classes', ['helmet', 'no-helmet']))}
 - 模型权重：`{metrics.get('model_weight', '待角色B 提供')}`
 - 数据集配置：`{metrics.get('dataset', '待角色A 提供')}`
 
