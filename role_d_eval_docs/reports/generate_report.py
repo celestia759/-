@@ -44,7 +44,7 @@ def main():
 
 ## 二、测试方案
 - 测试集由角色 A 划分，与训练集/验证集不重叠；
-- 评估划分：test；置信度阈值 {overall.get('conf_threshold', '-')}，NMS IoU 阈值 {overall.get('nms_threshold', '-')}；
+- 评估划分：test；置信度阈值 {overall.get('conf_threshold', metrics.get('conf_threshold', '-'))}，NMS IoU 阈值 {overall.get('nms_threshold', metrics.get('nms_threshold', '-'))}；
 - 评估指标：mAP@0.5、mAP@0.5:0.95、Precision、Recall、F1-Score、FPS。
 
 ## 三、整体评估结果

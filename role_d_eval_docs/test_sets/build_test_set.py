@@ -22,19 +22,27 @@ def load_config():
         return yaml.safe_load(f)
 
 
-def resolve_dir(data: dict, key: str) -> Path:
-    """把 data.yaml 里的相对路径解析为绝对路径。"""
+def resolve_dir(data: dict, key: str, yaml_dir: Path) -> Path:
+    """把 data.yaml 里的相对路径解析为绝对路径。
+
+    data.yaml 的 path 以该 yaml 所在目录为基准（与 YOLO 约定一致），
+    不能按项目根目录拼接，否则相对路径会逃出仓库根。
+    """
     base = data.get("path", ".")
     rel = data.get(key)
     if rel is None:
         raise ValueError(f"data.yaml 缺少 {key} 划分配置。")
     p = Path(rel)
-    return p if p.is_absolute() else ROOT / base / p
+    return p if p.is_absolute() else yaml_dir / base / p
 
 
 def image_to_label(img_path: Path) -> Path:
-    """YOLO 目录映射：images/xxx.jpg -> labels/xxx.txt"""
-    return img_path.parent.parent / "labels" / (img_path.stem + ".txt")
+    """YOLO 目录映射：images/<split>/x.jpg -> labels/<split>/x.txt"""
+    parts = list(img_path.parts)
+    idx = parts.index("images")
+    parts[idx] = "labels"
+    parts[-1] = img_path.stem + ".txt"
+    return Path(*parts)
 
 
 def collect_images(img_dir: Path):
@@ -52,7 +60,7 @@ def main():
     with open(data_yaml, "r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
-    split_dirs = {k: resolve_dir(data, k) for k in ("train", "val", "test")}
+    split_dirs = {k: resolve_dir(data, k, data_yaml.parent) for k in ("train", "val", "test")}
     stats = {"splits": {}, "leakage": [], "issues": []}
 
     # 记录各划分文件名，用于泄漏检查

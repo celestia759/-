@@ -30,6 +30,18 @@ outputs/
 predictions/
 *.log
 
+# ---- 第三方源码库（网盘归档 / 自行 clone，不进 Git）----
+role_c_gui_deploy/yolov5/
+
+# ---- 角色 D 运行产物（脚本生成，不进 Git；模板与说明除外）----
+role_d_eval_docs/metrics/results.json
+role_d_eval_docs/metrics/metrics.csv
+role_d_eval_docs/bad_cases/output/
+role_d_eval_docs/bad_cases/bad_cases.csv
+role_d_eval_docs/bad_cases/bad_case_summary.json
+role_d_eval_docs/test_sets/test_set_stats.json
+role_d_eval_docs/reports/evaluation_report.md
+
 # ---- IDE / 系统 ----
 .vscode/
 .idea/

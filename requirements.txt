@@ -2,7 +2,7 @@
 # 深度学习框架
 torch>=2.0.0
 torchvision>=0.15.0
-ultralytics>=8.2.0      # YOLOv8 训练/验证/导出
+ultralytics>=8.4.0      # YOLOv5 源码库内部依赖（torch.hub 本地加载所需）
 
 # 数据处理与图像
 numpy>=1.23.5
@@ -16,4 +16,4 @@ tqdm>=4.60.0
 scikit-learn>=0.23.2
 
 # GUI（角色 C）
-# PyQt5>=5.15.0
+PyQt5>=5.15.0

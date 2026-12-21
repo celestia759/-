@@ -5,7 +5,7 @@ project:
 
 data:
   image_format: "RGB"
-  input_size: [640, 640]      # [H, W]，YOLOv8 常用 640
+  input_size: [640, 640]      # [H, W]，YOLOv5s 常用 640
   mean: [0.0, 0.0, 0.0]
   std: [1.0, 1.0, 1.0]
   split: { train: 0.8, val: 0.1, test: 0.1 }
