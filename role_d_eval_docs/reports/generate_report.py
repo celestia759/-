@@ -30,9 +30,9 @@ def main():
 
     # 逐类别指标表格
     class_rows = "\n".join(
-        f"| {c['class']} | {c['precision']} | {c['recall']} | {c['f1']} |"
+        f"| {c['class']} | {c['precision']} | {c['recall']} | {c['f1']} | {c.get('ap50', '-')} |"
         for c in per_class
-    ) or "| - | - | - | - |"
+    ) or "| - | - | - | - | - |"
 
     report = f"""# 安全帽检测 项目评估报告（角色 D）
 
@@ -61,21 +61,39 @@ def main():
 
 ## 四、逐类别结果
 
-| 类别 | Precision | Recall | F1 |
-| --- | --- | --- | --- |
+| 类别 | Precision | Recall | F1 | AP50 |
+| --- | --- | --- | --- | --- |
 {class_rows}
 
 ## 五、Bad Case 分析
 - 测试图片数：{badcase.get('total_images', '-')}
 - 误检(FP)：{badcase.get('fp', '-')}
 - 漏检(FN)：{badcase.get('fn', '-')}
-- Bad Case 明细与归因见 `bad_cases/bad_cases.csv` 与 `bad_cases/attribution_template.md`。
+- Bad Case 共 {badcase.get('bad_case_count', '-')} 条；标注图见 `bad_cases/output/`，明细见 `bad_cases/bad_cases.csv`，逐条归因见 `bad_cases/attribution_template.md`。
 
 ### 典型 Bad Case 与归因
-<!-- 待 D 补充：挑选代表性误检/漏检图片，说明归因分类与反馈对象 -->
+- `helmet.000063.jpg`：工地密集场景，远处、被钢筋/砖墙遮挡的工人头盔被漏检（绿色 FN 框），同时存在把人头误判为头盔（红色 FP 框）。归因：小目标、遮挡、场景密集；反馈 A/B。
+- `helmet.000173.jpg`：背景人群中未戴头盔人员被漏检，伴随低置信度的 no-helmet 误报。归因：人头与头盔类别相似、no-helmet 样本不足；反馈 B/A。
+- `helmet.000541.JPG`：会议室正装人员未戴头盔被漏检，女性人头被误判为头盔。归因：类别相似、室内场景样本少；反馈 B/A。
+- 共性问题：no-helmet 测试样本偏少，类别不均衡，是该类召回偏低的主因；密集、遮挡、远距离场景的头盔漏检次之。
 
 ## 六、结论与改进建议
-<!-- 待 D 补充：根据指标与 Bad Case 总结优缺点，列出反馈给 A/B/C 的优化项 -->
+
+### 6.1 优点
+- helmet 类检测效果较好：Precision、Recall、AP50 见第四节；整体 Precision 可控，误报总体不多。
+
+### 6.2 不足
+- no-helmet 召回明显偏低，漏检主要集中在背景人群、室内场景与小目标；
+- 密集、遮挡、远距离场景下头盔漏检偏多；
+- CPU 推理实时性有限，需要 GPU 或模型量化/导出 ONNX 提速。
+
+### 6.3 改进建议（按角色）
+- **反馈 A**：补充 no-helmet 样本（背景人群、室内正装场景），补充远距离、遮挡、小目标场景，复核难例标注。
+- **反馈 B**：增加 no-helmet 与难例采样，均衡类别权重，复核置信度/NMS 阈值，必要时提高输入分辨率。
+- **反馈 C**：界面推理阈值与离线评估保持一致，对齐预处理与坐标还原；后续可导出 ONNX / TensorRT 在 GPU 上提速。
+
+### 6.4 复测安排
+- 待 A/B 优化后，在同一 test 划分复测，对比 mAP@0.5、F1、no-helmet 召回的变化，并记入反馈闭环表。
 """
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
