@@ -64,7 +64,7 @@ python role_d_eval_docs/reports/generate_report.py
 | Precision | 0.8482 | 预测框中真正为正样本的比例 |
 | Recall | 0.7980 | 真实框中被成功检出的比例 |
 | F1-Score | 0.8223 | 精确率/召回率调和平均 |
-| FPS | 6.94 | CPU 单张平均约 144.0 ms（仅作本机参考，GPU 上会显著提高） |
+| FPS | 6.12 | CPU 单张平均约 163.29 ms（仅作本机参考，GPU 上会显著提高） |
 
 ### 4.3 逐类别结果
 
